@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Bites | Fine Dining Experience</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Loader */
+        #loader {
+            position: fixed; width: 100%; height: 100%;
+            background: #000; z-index: 10000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .loader-line {
+            width: 100px; height: 2px; background: #333;
+            margin-top: 10px; position: relative; overflow: hidden;
+        }
+        .loader-line::after {
+            content: ''; position: absolute; left: -100%;
+            width: 100%; height: 100%; background: #eab308;
+            animation: load 1.5s infinite;
+        }
+        @keyframes load { 100% { left: 100%; } }
+
+        /* Navbar & Glass Effect */
+        .glass { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        /* Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        .fade-up.show { opacity: 1; transform: translateY(0); }
+
+        .zoom:hover img { transform: scale(1.08); }
+        .zoom img { transition: transform 0.8s ease; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #ca8a04; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+
+<div id="loader">
+    <h1 class="text-2xl font-bold tracking-[0.3em]">LUXURY <span class="text-yellow-500">BITES</span></h1>
+    <div class="loader-line"></div>
+</div>
+
+<nav class="fixed w-full z-[100] glass px-6 md:px-16 py-5 flex justify-between items-center">
+    <h1 class="text-2xl font-bold tracking-tighter cursor-pointer">Luxury<span class="text-yellow-500">Bites</span></h1>
+    
+    <ul class="hidden md:flex gap-10 text-xs uppercase tracking-widest font-semibold">
+        <li><a href="#menu" class="hover:text-yellow-500 transition">Menu</a></li>
+        <li><a href="#about" class="hover:text-yellow-500 transition">Our Story</a></li>
+        <li><a href="#contact" class="hover:text-yellow-500 transition">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-4">
+        <a href="#" class="hidden md:block border border-yellow-500 text-yellow-500 px-6 py-2 rounded-full text-xs font-bold hover:bg-yellow-500 hover:text-black transition uppercase">Book Now</a>
+        
+        <button id="menu-btn" class="md:hidden text-yellow-500 focus:outline-none p-2 relative z-[110]">
+            <i class="fas fa-bars text-2xl"></i>
+        </button>
+    </div>
+</nav>
+
+<div id="mobile-menu" class="fixed inset-0 bg-black/98 backdrop-blur-2xl flex flex-col items-center justify-center gap-8 text-3xl font-bold text-white opacity-0 pointer-events-none transition-all duration-500 z-[105]">
+    <button id="close-btn" class="absolute top-7 right-8 text-yellow-500">
+        <i class="fas fa-times text-3xl"></i>
+    </button>
+    <a href="#menu" class="mobile-link hover:text-yellow-500 transition">Menu</a>
+    <a href="#about" class="mobile-link hover:text-yellow-500 transition">Our Story</a>
+    <a href="#contact" class="mobile-link hover:text-yellow-500 transition">Contact</a>
+    <a href="#" class="mt-4 bg-yellow-500 text-black px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest">Book A Table</a>
+</div>
+
+<section class="h-screen flex items-center justify-center relative overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=2000" class="absolute w-full h-full object-cover opacity-40 scale-105" alt="Hero">
+    <div class="text-center z-10 px-4">
+        <span class="text-yellow-500 uppercase tracking-[0.5em] text-xs md:text-sm mb-4 block fade-up">Exquisite Culinary Art</span>
+        <h1 class="text-5xl md:text-9xl font-black mb-8 leading-tight fade-up">
+            Taste the <span class="italic text-yellow-500 text-6xl md:text-[10rem]">Luxury</span>
+        </h1>
+        <div class="fade-up flex flex-col md:flex-row gap-5 justify-center">
+            <a href="#menu" class="bg-yellow-500 text-black px-12 py-5 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-yellow-400 transition transform hover:-translate-y-1">Explore Menu</a>
+            <a href="#" class="bg-transparent border border-white px-12 py-5 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-white hover:text-black transition transform hover:-translate-y-1">Virtual Tour</a>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="py-32 px-6 bg-zinc-950">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20 fade-up">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">Chef's Signature</h2>
+            <div class="h-1 w-20 bg-yellow-500 mx-auto"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="group bg-zinc-900 rounded-3xl overflow-hidden zoom fade-up">
+                <div class="overflow-hidden h-72"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=800" class="w-full h-full object-cover"></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-2"><h3 class="text-2xl font-bold">Blackened Chicken</h3><span class="text-yellow-500 font-bold">₹899</span></div>
+                    <p class="text-gray-400 text-sm">Organic farm chicken served with truffle infused mash and winter herbs.</p>
+                </div>
+            </div>
+            <div class="group bg-zinc-900 rounded-3xl overflow-hidden zoom fade-up">
+                <div class="overflow-hidden h-72"><img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=800" class="w-full h-full object-cover"></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-2"><h3 class="text-2xl font-bold">Truffle Pasta</h3><span class="text-yellow-500 font-bold">₹1,299</span></div>
+                    <p class="text-gray-400 text-sm">Handmade tagliatelle with wild mushrooms and aged parmesan cheese.</p>
+                </div>
+            </div>
+            <div class="group bg-zinc-900 rounded-3xl overflow-hidden zoom fade-up">
+                <div class="overflow-hidden h-72"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800" class="w-full h-full object-cover"></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-2"><h3 class="text-2xl font-bold">Golden Tiramisu</h3><span class="text-yellow-500 font-bold">₹649</span></div>
+                    <p class="text-gray-400 text-sm">Signature dessert topped with 24k gold leaf and espresso drizzle.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="contact" class="bg-zinc-950 pt-20 pb-10 border-t border-zinc-900">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="fade-up">
+            <h2 class="text-3xl font-bold mb-6">Luxury<span class="text-yellow-500">Bites</span></h2>
+            <p class="text-gray-500 text-sm mb-6 leading-relaxed">Redefining the art of fine dining since 1998 with taste, class, and perfection.</p>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 bg-zinc-900 flex items-center justify-center rounded-full hover:bg-yellow-500 hover:text-black transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 bg-zinc-900 flex items-center justify-center rounded-full hover:bg-yellow-500 hover:text-black transition"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+        <div class="fade-up">
+            <h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-6 text-yellow-500">Quick Links</h4>
+            <ul class="text-gray-400 text-sm space-y-4">
+                <li><a href="#menu" class="hover:text-white transition">Full Menu</a></li>
+                <li><a href="#" class="hover:text-white transition">Private Events</a></li>
+                <li><a href="#" class="hover:text-white transition">Our Chefs</a></li>
+            </ul>
+        </div>
+        <div class="fade-up">
+            <h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-6 text-yellow-500">Opening Hours</h4>
+            <ul class="text-gray-400 text-sm space-y-3">
+                <li class="flex justify-between border-b border-zinc-900 pb-2"><span>Dinner</span> <span>5pm - 11pm</span></li>
+                <li class="flex justify-between border-b border-zinc-900 pb-2"><span>Weekend</span> <span>12pm - 12am</span></li>
+            </ul>
+        </div>
+        <div class="fade-up">
+            <h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-6 text-yellow-500">Contact</h4>
+            <p class="text-gray-400 text-sm leading-loose italic">
+                123 Luxury Avenue, Beverly Hills<br>
+                +1 (555) 123-4567<br>
+                dine@luxurybites.com
+            </p>
+        </div>
+    </div>
+    <div class="text-center pt-10 border-t border-zinc-900 text-[10px] text-zinc-600 uppercase tracking-widest">
+        &copy; 2026 Luxury Bites Group. All Rights Reserved.
+    </div>
+</footer>
+
+<a href="#" class="fixed bottom-6 right-6 bg-green-600 text-white p-4 rounded-full shadow-2xl hover:bg-green-500 transition-all z-50 flex items-center gap-2 group">
+    <i class="fab fa-whatsapp text-2xl"></i>
+    <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap text-xs font-bold uppercase tracking-widest">Chat Now</span>
+</a>
+
+<script>
+    // Improved Loader & Initial Animation
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+        setTimeout(() => { 
+            loader.style.display = "none"; 
+            handleScroll(); // Trigger animations for elements already on screen
+        }, 500);
+    });
+
+    // Scroll animation Logic
+    const elements = document.querySelectorAll(".fade-up");
+    function handleScroll() {
+        elements.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < window.innerHeight - 50) {
+                el.classList.add("show");
+            }
+        });
+    }
+    window.addEventListener("scroll", handleScroll);
+
+    // Mobile Menu Logic
+    const menuBtn = document.getElementById("menu-btn");
+    const closeBtn = document.getElementById("close-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
+
+    menuBtn.onclick = () => {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+        mobileMenu.classList.add("opacity-100");
+    };
+
+    const hideMenu = () => {
+        mobileMenu.classList.remove("opacity-100");
+        mobileMenu.classList.add("opacity-0", "pointer-events-none");
+    };
+
+    closeBtn.onclick = hideMenu;
+    mobileLinks.forEach(link => link.onclick = hideMenu);
+</script>
+
+</body>
+</html>
